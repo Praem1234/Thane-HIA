@@ -1,0 +1,56 @@
+[
+ {
+  "file": "img/hero-thane.jpg",
+  "title": "Hiranandani Meadows, Thane",
+  "author": "KuwarOnline",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=32770031",
+  "alt": "High-rise housing at Hiranandani Meadows, Thane"
+ },
+ {
+  "file": "img/datacentre.jpg",
+  "title": "Data Center",
+  "author": "Cory M. Grenier",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://www.flickr.com/photos/26087974@N05/11387253605",
+  "alt": "Rows of server racks inside a data centre, seen through a glass partition"
+ },
+ {
+  "file": "img/smog.jpg",
+  "title": "Smog over Mumbai",
+  "author": "Christian Haugen",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/34073237@N04/3295000179",
+  "alt": "Mumbai's high-rise skyline faint behind a thick grey haze across the water"
+ },
+ {
+  "file": "img/generator.jpg",
+  "title": "Kirloskar silent diesel generator set, Mathura",
+  "author": "Biswarup Ganguly",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=27193883",
+  "alt": "An enclosed diesel generator set with its exhaust pipe, outside a building in India"
+ },
+ {
+  "file": "img/powerlines.jpg",
+  "title": "Power tower & ominous clouds",
+  "author": "Fountain_Head",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/37626043@N00/3823619922",
+  "alt": "High-voltage transmission lines crossing wetland under a cloudy sky"
+ },
+ {
+  "file": "img/thane-bridge.jpg",
+  "title": "Thane Airoli Bridge",
+  "author": "«Gaurav»",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/83524507@N00/2328800032",
+  "alt": "Aerial view of Thane Creek and the Thane–Airoli bridge between mangroves"
+ }
+]
