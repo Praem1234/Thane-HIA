@@ -1,6 +1,7 @@
 import parse, {
   domToReact,
   Element,
+  Text as DomText,
   type DOMNode,
   type HTMLReactParserOptions,
 } from 'html-react-parser';
@@ -76,6 +77,22 @@ function toTable(el: Element, options: HTMLReactParserOptions): JSX.Element {
 
 export const proseOptions: HTMLReactParserOptions = {
   replace(node) {
+    // Pathway diagram: the leading pathway number becomes a small marker; same text.
+    if (node instanceof DomText) {
+      const parent = node.parent as Element | null;
+      const m = /^(\d+)\s+/.exec(node.data);
+      if (m && parent?.attribs?.class === 'pw-box') {
+        return (
+          <>
+            <Text type="inherit" hasTabularNumbers className="pw-n">
+              {m[1]}
+            </Text>{' '}
+            {node.data.slice(m[0].length)}
+          </>
+        );
+      }
+      return undefined;
+    }
     if (!(node instanceof Element)) return undefined;
     const cls = node.attribs.class ?? '';
     const options = proseOptions;

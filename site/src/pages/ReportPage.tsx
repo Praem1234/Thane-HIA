@@ -5,7 +5,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { Icon } from '@astryxdesign/core/Icon';
 import { Layout, LayoutContent, LayoutPanel } from '@astryxdesign/core/Layout';
 import { Outline, type OutlineItem } from '@astryxdesign/core/Outline';
-import { HStack, StackItem, VStack } from '@astryxdesign/core/Stack';
+import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Step, Stepper } from '@astryxdesign/core/Stepper';
 import { Text } from '@astryxdesign/core/Text';
 import { MediaTheme } from '@astryxdesign/core/theme';
@@ -13,7 +13,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/24/solid';
 import { Prose, renderHtml } from '../components/Prose';
 import { ReportSideNav } from '../components/SiteNav';
 import { useMQ } from '../components/motion';
-import { content, href, STEPS, type PageContent, type ViewId } from '../content';
+import { content, href, STEPS, type PageContent } from '../content';
 import { parseHash, type Route } from '../router';
 
 // Rails stay in view under the sticky top bar while the article scrolls.
@@ -28,15 +28,7 @@ const stickyPanel: CSSProperties = {
 const linkTo = (to: string) => ({ href: to }) as object;
 const attr = (html: string, name: string) => new RegExp(`${name}="([^"]+)"`).exec(html)?.[1] ?? '';
 
-/** "03" for step pages, "M" for Methods, nothing for References. */
-function chapterNumber(id: ViewId): string | null {
-  const r = content.home.readIndex.find(x => x.view === id);
-  if (!r) return null;
-  return r.num === 'M' ? 'M' : `0${r.num}`;
-}
-
 function ChapterHeader({ page, stepIndex }: { page: PageContent; stepIndex: number }) {
-  const num = chapterNumber(page.id);
   const banner = page.banner;
   const meta = (
     <VStack gap={6} className="chapter-head-copy">
@@ -46,14 +38,9 @@ function ChapterHeader({ page, stepIndex }: { page: PageContent; stepIndex: numb
           <BreadcrumbItem isCurrent>{page.crumb}</BreadcrumbItem>
         </Breadcrumbs>
       </VStack>
-      <HStack gap={8} vAlign="end" wrap="wrap" className="chapter-head-main">
-        {num && (
-          <Text type="inherit" className="chapter-head-num hero-rise" aria-hidden style={{ '--i': 0 } as CSSProperties}>
-            {num}
-          </Text>
-        )}
-        <StackItem size="fill" className="chapter-head-titles">
-          <VStack gap={4} className="hero-rise" style={{ '--i': 1 } as CSSProperties}>
+      <VStack gap={0} className="chapter-head-main">
+        <VStack gap={0} className="chapter-head-titles">
+          <VStack gap={4} className="hero-rise" style={{ '--i': 0 } as CSSProperties}>
             <Heading level={1} textWrap="balance" className="chapter-head-title">
               {page.title}
             </Heading>
@@ -66,8 +53,8 @@ function ChapterHeader({ page, stepIndex }: { page: PageContent; stepIndex: numb
               </Text>
             )}
           </VStack>
-        </StackItem>
-      </HStack>
+        </VStack>
+      </VStack>
       {stepIndex >= 0 && (
         <VStack gap={0} className="chapter-head-stepper">
           <Stepper
@@ -116,7 +103,6 @@ function Pager({ page }: { page: PageContent }) {
   const nextView = parseHash(next.href).view;
   const nextPage = nextView === 'home' ? null : content.views[nextView];
   const nextImg = nextPage?.banner ? attr(nextPage.banner.img, 'src') : null;
-  const nextNum = chapterNumber(nextView);
   return (
     <VStack as="nav" gap={0} className="pager" aria-label={`${prev.small} / ${next.small}`}>
       <HStack as="a" {...linkTo(prev.href)} gap={3} vAlign="center" className="pager-prev">
@@ -136,16 +122,9 @@ function Pager({ page }: { page: PageContent }) {
               <Text type="label" weight="semibold" className="pager-next-small">
                 {next.small}
               </Text>
-              <HStack gap={5} vAlign="end" wrap="wrap">
-                {nextNum && (
-                  <Text type="inherit" className="pager-next-num" aria-hidden>
-                    {nextNum}
-                  </Text>
-                )}
-                <Text type="inherit" className="pager-next-label">
-                  {next.label}
-                </Text>
-              </HStack>
+              <Text type="inherit" className="pager-next-label">
+                {next.label}
+              </Text>
             </VStack>
             <Icon icon={ArrowRightIcon} size="lg" className="pager-next-arrow" />
           </HStack>

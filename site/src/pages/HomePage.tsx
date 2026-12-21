@@ -9,6 +9,7 @@ import { MediaTheme } from '@astryxdesign/core/theme';
 import { PauseIcon, PlayIcon, ArrowUpRightIcon, AcademicCapIcon, BoltIcon } from '@heroicons/react/24/solid';
 import { Icon } from '@astryxdesign/core/Icon';
 import { Prose, renderHtml } from '../components/Prose';
+import { SiteDiagram } from '../components/SiteDiagram';
 import { motionAllowed, useMotionAllowed } from '../components/motion';
 import { content, href } from '../content';
 
@@ -452,7 +453,7 @@ function Summary() {
     <Band tone="paper" className="summary-band">
       <BandTitle id="summary" index="04" title={home.summaryHeading} />
       <VStack gap={0} className="scene-card" data-reveal>
-        {renderHtml(home.sceneSvg)}
+        <SiteDiagram />
       </VStack>
       <Grid columns={{ minWidth: 340, max: 2 }} gap={10} className="summary-grid">
         <Prose html={home.summary} className="prose-summary" />

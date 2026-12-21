@@ -9,6 +9,9 @@ export const reportTheme = defineTheme({
   name: 'report',
   extends: neutralTheme,
   tokens: {
+    // Body text in Lato (Google Fonts, loaded in index.html); headings stay in Figtree.
+    '--font-family-body':
+      'Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
     '--color-accent': ['#a84a00', '#f5a524'],
     '--color-text-accent': ['#a84a00', '#f7b13c'],
     '--color-icon-accent': ['#a84a00', '#f7b13c'],

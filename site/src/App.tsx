@@ -25,13 +25,25 @@ export default function App() {
     const target = route.sub ? document.getElementById(route.sub) : null;
     if (target) {
       target.scrollIntoView({ block: 'start' });
-      // Fonts and media can still settle the layout: land again once, unless
-      // the reader has already moved.
-      const y = window.scrollY;
-      const again = window.setTimeout(() => {
-        if (Math.abs(window.scrollY - y) < 4) target.scrollIntoView({ block: 'start' });
-      }, 350);
-      return () => window.clearTimeout(again);
+      // Fonts (Lato arrives from Google Fonts with display=swap) and media can
+      // still settle the layout: land again, unless the reader has moved.
+      // (Scroll anchoring can move scrollY on its own, so "moved" means input.)
+      let isLive = true;
+      const stop = () => {
+        isLive = false;
+      };
+      const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+      inputs.forEach(e => window.addEventListener(e, stop, { once: true, passive: true }));
+      const land = () => {
+        if (isLive) target.scrollIntoView({ block: 'start' });
+      };
+      const timers = [350, 1200].map(ms => window.setTimeout(land, ms));
+      document.fonts?.ready.then(() => requestAnimationFrame(land));
+      return () => {
+        stop();
+        timers.forEach(t => window.clearTimeout(t));
+        inputs.forEach(e => window.removeEventListener(e, stop));
+      };
     } else {
       window.scrollTo(0, 0);
     }
