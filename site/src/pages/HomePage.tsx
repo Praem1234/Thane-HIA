@@ -6,7 +6,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { HStack, StackItem, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { MediaTheme } from '@astryxdesign/core/theme';
-import { PauseIcon, PlayIcon, ArrowUpRightIcon } from '@heroicons/react/24/solid';
+import { PauseIcon, PlayIcon, ArrowUpRightIcon, AcademicCapIcon, BoltIcon } from '@heroicons/react/24/solid';
 import { Icon } from '@astryxdesign/core/Icon';
 import { Prose, renderHtml } from '../components/Prose';
 import { motionAllowed, useMotionAllowed } from '../components/motion';
@@ -17,6 +17,11 @@ const home = content.home;
 const linkTo = (to: string) => ({ href: to }) as object;
 const attr = (html: string, name: string) => new RegExp(`${name}="([^"]+)"`).exec(html)?.[1] ?? '';
 const stripTags = (html: string) => html.replace(/<[^>]+>/g, '');
+/** Labels already drawn in the site illustration, reused as hero chrome. */
+const sceneLabels = [...home.sceneSvg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map(m => m[1]);
+const sceneLabel = (start: string) => sceneLabels.find(l => l.startsWith(start)) ?? '';
+/** Chapter banners reused as photo tiles and the summary collage. */
+const banner = (view: 'pathways' | 'assessment' | 'context') => content.views[view].banner!;
 
 /* ------------------------------------------------------------------ */
 /* Shared frames                                                       */
@@ -102,6 +107,7 @@ function Hero() {
 
   return (
     <VStack as="section" gap={0} className="hero" aria-labelledby="hero-title">
+      <VStack gap={0} className="hero-shell">
       <VStack as="figure" gap={0} className="hero-media" aria-hidden>
         <video
           ref={videoRef}
@@ -166,7 +172,41 @@ function Hero() {
             />
           </HStack>
         </VStack>
+        <HeroCards />
       </MediaTheme>
+      </VStack>
+    </VStack>
+  );
+}
+
+/** Floating fact cards over the hero media: copies of the site's own figures and labels. */
+function HeroCards() {
+  const lead = home.figures[0];
+  return (
+    <VStack gap={3} className="hero-cards" aria-hidden>
+      <VStack gap={2} className="hero-card hero-card-figure" style={{ '--i': 0 } as CSSProperties}>
+        <Text type="label" weight="semibold" className="pill-badge pill-badge-accent">
+          {lead.priority === 'high' ? 'High priority' : 'Low priority'}
+        </Text>
+        <Text type="inherit" className="hero-card-value">
+          {lead.value}
+        </Text>
+        <Text type="supporting" color="secondary" textWrap="pretty" className="hero-card-label">
+          {lead.label}
+        </Text>
+      </VStack>
+      <HStack gap={3} vAlign="center" className="hero-card hero-card-chip" style={{ '--i': 1 } as CSSProperties}>
+        <Icon icon={AcademicCapIcon} size="md" className="hero-card-icon" />
+        <Text type="body" weight="semibold">
+          {sceneLabel('Schools')}
+        </Text>
+      </HStack>
+      <HStack gap={3} vAlign="center" className="hero-card hero-card-chip" style={{ '--i': 2 } as CSSProperties}>
+        <Icon icon={BoltIcon} size="md" className="hero-card-icon" />
+        <Text type="body" weight="semibold">
+          {sceneLabel('Grid')}
+        </Text>
+      </HStack>
     </VStack>
   );
 }
@@ -249,6 +289,9 @@ function CountUp({ value }: { value: string }) {
   );
 }
 
+/** Photo behind a figure tile: the chapter banner the figure links into. */
+const FIGURE_PHOTOS: Record<number, 'pathways' | 'assessment'> = { 0: 'pathways', 2: 'assessment' };
+
 function Figures() {
   return (
     <Band tone="ink" className="figures-band">
@@ -260,30 +303,43 @@ function Figures() {
           {home.figsNote}
         </Text>
       </HStack>
-      <Grid columns={1} gap={0} className="figures-grid">
-        {home.figures.map((f, i) => (
-          <VStack
-            as="a"
-            key={f.value}
-            {...linkTo(href(f.view, f.sub))}
-            gap={4}
-            className={`figure-tile priority-${f.priority}`}
-            data-reveal
-            style={{ '--i': i } as CSSProperties}>
-            <HStack gap={3} vAlign="center" hAlign="between">
-              <Text type="label" weight="semibold" className="figure-priority">
-                {f.priority === 'high' ? 'High priority' : 'Low priority'}
+      <Grid columns={4} gap={4} className="figures-bento">
+        {home.figures.map((f, i) => {
+          const photo = FIGURE_PHOTOS[i] ? banner(FIGURE_PHOTOS[i]) : null;
+          return (
+            <VStack
+              as="a"
+              key={f.value}
+              {...linkTo(href(f.view, f.sub))}
+              gap={4}
+              className={`figure-tile bento-tile bento-${i} priority-${f.priority} ${photo ? 'has-photo' : ''}`}
+              data-reveal
+              style={{ '--i': i, '--len': f.value.length } as CSSProperties}>
+              {photo && (
+                <VStack as="figure" gap={0} className="bento-photo" aria-hidden>
+                  <img src={attr(photo.img, 'src')} alt="" width={1400} height={530} loading="lazy" />
+                </VStack>
+              )}
+              <HStack gap={3} vAlign="center" hAlign="between" className="bento-meta">
+                <Text type="label" weight="semibold" className={`figure-priority pill-badge ${f.priority === 'high' ? 'pill-badge-accent' : ''}`}>
+                  {f.priority === 'high' ? 'High priority' : 'Low priority'}
+                </Text>
+                <Icon icon={ArrowUpRightIcon} size="md" className="figure-arrow" />
+              </HStack>
+              <Text type="inherit" className="figure-value">
+                <CountUp value={f.value} />
               </Text>
-              <Icon icon={ArrowUpRightIcon} size="md" className="figure-arrow" />
-            </HStack>
-            <Text type="inherit" className="figure-value">
-              <CountUp value={f.value} />
-            </Text>
-            <Text as="p" type="large" color="secondary" display="block" textWrap="pretty" className="figure-label">
-              {f.label}
-            </Text>
-          </VStack>
-        ))}
+              <Text as="p" type="large" color="secondary" display="block" textWrap="pretty" className="figure-label">
+                {f.label}
+              </Text>
+              {photo && (
+                <Text as="p" type="supporting" display="block" className="bento-credit credit" aria-hidden>
+                  {stripTags(photo.caption)}
+                </Text>
+              )}
+            </VStack>
+          );
+        })}
       </Grid>
     </Band>
   );
@@ -400,13 +456,26 @@ function Summary() {
       </VStack>
       <Grid columns={{ minWidth: 340, max: 2 }} gap={10} className="summary-grid">
         <Prose html={home.summary} className="prose-summary" />
-        <VStack gap={3} as="figure" className="summary-photo" data-reveal>
-          <VStack gap={0} className="summary-photo-frame">
-            <img src={attr(home.heroImg, 'src')} alt="" width={1600} height={1200} loading="lazy" data-parallax="0.08" />
+        <VStack gap={3} as="figure" className="summary-photo collage" data-reveal>
+          <VStack gap={0} className="collage-stage">
+            <VStack gap={0} className="summary-photo-frame collage-main">
+              <img src={attr(home.heroImg, 'src')} alt="" width={1600} height={1200} loading="lazy" data-parallax="0.08" />
+            </VStack>
+            <VStack gap={0} className="collage-inset">
+              <img src={attr(banner('context').img, 'src')} alt="" width={1400} height={530} loading="lazy" />
+            </VStack>
+            <Text type="inherit" className="collage-num" aria-hidden>
+              {'04.'}
+            </Text>
           </VStack>
-          <Text as="p" type="supporting" color="secondary" display="block" className="credit">
-            {renderHtml(home.heroCaption)}
-          </Text>
+          <VStack gap={1} className="collage-credits">
+            <Text as="p" type="supporting" color="secondary" display="block" className="credit">
+              {renderHtml(home.heroCaption)}
+            </Text>
+            <Text as="p" type="supporting" color="secondary" display="block" className="credit">
+              {renderHtml(banner('context').caption)}
+            </Text>
+          </VStack>
         </VStack>
       </Grid>
     </Band>
