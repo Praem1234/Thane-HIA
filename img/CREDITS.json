@@ -9,42 +9,6 @@
   "alt": "High-rise housing at Hiranandani Meadows, Thane"
  },
  {
-  "file": "img/datacentre.jpg",
-  "title": "Data Center",
-  "author": "Cory M. Grenier",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "source": "https://www.flickr.com/photos/26087974@N05/11387253605",
-  "alt": "Rows of server racks inside a data centre, seen through a glass partition"
- },
- {
-  "file": "img/smog.jpg",
-  "title": "Smog over Mumbai",
-  "author": "Christian Haugen",
-  "licence": "CC BY 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/34073237@N04/3295000179",
-  "alt": "Mumbai's high-rise skyline faint behind a thick grey haze across the water"
- },
- {
-  "file": "img/generator.jpg",
-  "title": "Kirloskar silent diesel generator set, Mathura",
-  "author": "Biswarup Ganguly",
-  "licence": "CC BY 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=27193883",
-  "alt": "An enclosed diesel generator set with its exhaust pipe, outside a building in India"
- },
- {
-  "file": "img/powerlines.jpg",
-  "title": "Power tower & ominous clouds",
-  "author": "Fountain_Head",
-  "licence": "CC BY 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/37626043@N00/3823619922",
-  "alt": "High-voltage transmission lines crossing wetland under a cloudy sky"
- },
- {
   "file": "img/thane-bridge.jpg",
   "title": "Thane Airoli Bridge",
   "author": "«Gaurav»",
@@ -52,5 +16,41 @@
   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/83524507@N00/2328800032",
   "alt": "Aerial view of Thane Creek and the Thane–Airoli bridge between mangroves"
+ },
+ {
+  "file": "img/datacentre-sify.jpg",
+  "title": "SIFY Gachibowli Hyderabad India Nov22 A7C 04695",
+  "author": "Timothy A. Gonsalves",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SIFY_Gachibowli_Hyderabad_India_Nov22_A7C_04695.jpg",
+  "alt": "Exterior of the multi-storey Sify data centre in Gachibowli, Hyderabad, with tall metal exhaust stacks and rooftop cooling units along its sides."
+ },
+ {
+  "file": "img/school-thane.jpg",
+  "title": "Hiranandani Foundation School, Thane (backside)",
+  "author": "Dharmadhyaksha",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hiranandani_Foundation_School,_Thane_(backside).jpg",
+  "alt": "Rear view of the Hiranandani Foundation School building in Thane, with residential towers behind it and a high-voltage transmission pylon at the right edge."
+ },
+ {
+  "file": "img/generators-row.jpg",
+  "title": "Una batteria di grossi generatori alimentati a gasolio in un Data Center in via di ultimazione",
+  "author": "Lapalmauz",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Una_batteria_di_grossi_generatori_alimentati_a_gasolio_in_un_Data_Center_in_via_di_ultimazione.jpg",
+  "alt": "A row of large diesel generator enclosures behind a fenced wall at a data centre under construction, each topped by a vertical exhaust stack."
+ },
+ {
+  "file": "img/koradi-power.jpg",
+  "title": "Cooling Tank and Fuel Gas Stack of Koradi Thermal Power Station seen from Highway. - panoramio",
+  "author": "Kailash Mohankar",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cooling_Tank_and_Fuel_Gas_Stack_of_Koradi_Thermal_Power_Station_seen_from_Highway._-_panoramio.jpg",
+  "alt": "Three cooling towers and a tall chimney releasing smoke at Koradi Thermal Power Station near Nagpur, with a high-voltage transmission tower and farm fields in the foreground."
  }
 ]
