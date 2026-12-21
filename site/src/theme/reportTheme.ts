@@ -1,16 +1,25 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
-// Calm, credible report theme: the neutral theme's quiet greys with a deep
-// policy-blue accent for links, actions and the current page.
+// Award-style report theme: near-black ink, warm paper, and one confident
+// accent, a deep saffron that reads at 5:1 on paper and 9:1 on ink. The dark
+// side is the cinematic bands (hero, figures, pitch, footer), which render
+// through MediaTheme mode="dark" on the inverted ink surface.
 export const reportTheme = defineTheme({
   name: 'report',
   extends: neutralTheme,
   tokens: {
-    '--color-accent': ['#1d4f91', '#8fb6ec'],
-    '--color-text-accent': ['#1d4f91', '#9cc0f0'],
-    '--color-icon-accent': ['#1d4f91', '#9cc0f0'],
-    '--color-accent-muted': ['#e8eff9', '#1c2a3d'],
-    '--color-on-accent': ['#ffffff', '#0d1726'],
+    '--color-accent': ['#a84a00', '#f5a524'],
+    '--color-text-accent': ['#a84a00', '#f7b13c'],
+    '--color-icon-accent': ['#a84a00', '#f7b13c'],
+    '--color-accent-muted': ['#fdf1e4', '#2a1f10'],
+    '--color-on-accent': ['#ffffff', '#0b0f14'],
+    '--color-text-primary': ['#0b0f14', '#f4f2ee'],
+    '--color-text-secondary': ['#454b54', '#a3a9b3'],
+    '--color-background-body': ['#f6f4ef', '#0b0f14'],
+    '--color-background-surface': ['#ffffff', '#121820'],
+    '--color-background-card': ['#ffffff', '#121820'],
+    '--color-background-muted': ['#eeebe4', '#151b23'],
+    '--color-background-inverted': ['#0b0f14', '#f4f2ee'],
   },
 });

@@ -1,30 +1,31 @@
-import { Section } from '@astryxdesign/core/Section';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Link } from '@astryxdesign/core/Link';
 import { Text } from '@astryxdesign/core/Text';
-import { useMediaQuery } from '@astryxdesign/core/hooks';
+import { MediaTheme } from '@astryxdesign/core/theme';
 import { content, href } from '../content';
 import { Prose } from './Prose';
 
+/** Dark footer: nav, the report's footer text, and the oversized wordmark. */
 export function SiteFooter() {
-  const isPhone = useMediaQuery('(max-width: 640px)');
   return (
-    <Section variant="muted" dividers={['top']} paddingBlock={10} paddingInline={isPhone ? 4 : 8}>
-      <VStack gap={6} maxWidth={1200} style={{ marginInline: 'auto', width: '100%' }}>
-        <HStack gap={6} wrap="wrap" vAlign="center" hAlign="between">
-          <Text type="large" weight="semibold">
+    <VStack as="footer" gap={0} className="site-footer">
+      <MediaTheme mode="dark">
+        <VStack gap={10} className="site-footer-inner">
+          <HStack gap={10} wrap="wrap" vAlign="start" hAlign="between">
+            <Prose html={content.footer} className="prose-footer" />
+            <VStack as="nav" gap={3} aria-label={content.brand} className="footer-nav">
+              {content.topLinks.map(l => (
+                <Link key={l.id} href={href(l.id)} type="large" className="footer-link">
+                  {l.label}
+                </Link>
+              ))}
+            </VStack>
+          </HStack>
+          <Text type="inherit" display="block" className="wordmark" aria-hidden>
             {content.brand}
           </Text>
-          <HStack gap={5} wrap="wrap">
-            {content.topLinks.map(l => (
-              <Link key={l.id} href={href(l.id)} color="secondary" type="supporting">
-                {l.label}
-              </Link>
-            ))}
-          </HStack>
-        </HStack>
-        <Prose html={content.footer} className="prose-footer" />
-      </VStack>
-    </Section>
+        </VStack>
+      </MediaTheme>
+    </VStack>
   );
 }

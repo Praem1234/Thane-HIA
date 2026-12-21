@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from '@astryxdesign/core/AppShell';
-import { useMediaQuery } from '@astryxdesign/core/hooks';
+import { VStack } from '@astryxdesign/core/Stack';
 import { content } from './content';
 import { useHashRoute } from './router';
 import { ReportSideNav, SiteTopNav } from './components/SiteNav';
 import { SiteFooter } from './components/SiteFooter';
+import { useMQ, useMagnetic, useParallax, useScrollReveal, useScrolledPast } from './components/motion';
 import { HomePage } from './pages/HomePage';
 import { ReportPage } from './pages/ReportPage';
 
 export default function App() {
   const route = useHashRoute();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // The step navigation is a left rail on report pages; below the shell's lg
-  // point it becomes the menu drawer on every page, home included.
-  const isCompact = useMediaQuery('(max-width: 1023.98px)');
+  // Below the shell's lg point the step navigation is the menu drawer on
+  // every page; above it, step pages carry their own sticky step rail.
+  const isCompact = useMQ('(max-width: 1023.98px)');
+  const routeKey = `${route.view}`;
+  const hasMediaHeader = route.view === 'home' ? true : !!content.views[route.view].banner;
+  const isPastMedia = useScrolledPast(48);
 
   // New page: start at its top, or at the section the link names.
   useEffect(() => {
@@ -21,6 +25,13 @@ export default function App() {
     const target = route.sub ? document.getElementById(route.sub) : null;
     if (target) {
       target.scrollIntoView({ block: 'start' });
+      // Fonts and media can still settle the layout: land again once, unless
+      // the reader has already moved.
+      const y = window.scrollY;
+      const again = window.setTimeout(() => {
+        if (Math.abs(window.scrollY - y) < 4) target.scrollIntoView({ block: 'start' });
+      }, 350);
+      return () => window.clearTimeout(again);
     } else {
       window.scrollTo(0, 0);
     }
@@ -31,23 +42,51 @@ export default function App() {
     document.title = title ? `${title} | HIA: Amazon data centre, Thane` : 'HIA: Amazon data centre, Thane';
   }, [route.view]);
 
+  // The bar sits transparent over the cinematic header, solid once scrolled.
+  useEffect(() => {
+    const root = document.documentElement;
+    const isOver = hasMediaHeader && !isPastMedia && !isMenuOpen;
+    root.dataset.nav = isOver ? 'over' : 'solid';
+    // Over the dark media the bar takes the theme's on-dark tokens.
+    const bar = document.querySelector('.astryx-app-shell-header');
+    if (isOver) bar?.setAttribute('data-astryx-media', 'dark');
+    else bar?.removeAttribute('data-astryx-media');
+  }, [hasMediaHeader, isPastMedia, isMenuOpen]);
+
+  // The cinematic headers slide up under the bar: publish its height.
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>('.astryx-app-shell-header');
+    if (!bar) return;
+    const set = () => document.documentElement.style.setProperty('--bar-h', `${bar.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
+
+  useScrollReveal(routeKey);
+  useParallax(routeKey);
+  useMagnetic(routeKey);
+
   return (
     <AppShell
       height="auto"
       variant="section"
       contentPadding={0}
       topNav={<SiteTopNav route={route} />}
-      sideNav={route.view === 'home' && !isCompact ? undefined : <ReportSideNav route={route} hasHome={isCompact} />}
+      sideNav={isCompact ? <ReportSideNav route={route} hasHome /> : undefined}
       mobileNav={{
         breakpoint: 'lg',
         isOpen: isMenuOpen,
         onOpenChange: setIsMenuOpen,
       }}>
-      {route.view === 'home' ? (
-        <HomePage />
-      ) : (
-        <ReportPage key={route.view} page={content.views[route.view]} />
-      )}
+      <VStack gap={0} key={routeKey} className="page-transition">
+        {route.view === 'home' ? (
+          <HomePage />
+        ) : (
+          <ReportPage page={content.views[route.view]} hasStepRail={!isCompact} route={route} />
+        )}
+      </VStack>
       <SiteFooter />
     </AppShell>
   );
