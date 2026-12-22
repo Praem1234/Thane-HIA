@@ -465,9 +465,6 @@ function Summary() {
             <VStack gap={0} className="collage-inset">
               <img src={attr(banner('context').img, 'src')} alt="" width={1400} height={530} loading="lazy" />
             </VStack>
-            <Text type="inherit" className="collage-num" aria-hidden>
-              {'04.'}
-            </Text>
           </VStack>
           <VStack gap={1} className="collage-credits">
             <Text as="p" type="supporting" color="secondary" display="block" className="credit">
